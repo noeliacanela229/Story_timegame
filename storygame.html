@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Choose Your Adventure</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 20px;
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+            margin: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Choose Your Adventure</h1>
+
+    <div id="story"></div>
+    <div id="choices"></div>
+    <div id="image"></div>
+
+    <script>
+        let currentScene = 1;
+
+        function displayScene(scene) {
+            const storyDiv = document.getElementById("story");
+            const choicesDiv = document.getElementById("choices");
+            const imageDiv = document.getElementById("image");
+
+            switch (scene) {
+                case 1:
+                    storyDiv.innerHTML = "You wake up in a mysterious room. What do you want to do?";
+                    choicesDiv.innerHTML = "<button onclick='nextScene(2)'>Explore the room</button>" +
+                                            "<button onclick='nextScene(3)'>Go back to sleep</button>";
+                    break;
+                case 2:
+                    storyDiv.innerHTML = "You find a hidden door. What's your next move?";
+                    choicesDiv.innerHTML = "<button onclick='nextScene(4)'>Open the door cautiously</button>" +
+                                            "<button onclick='nextScene(5)'>Ignore the door and keep exploring</button>";
+                    break;
+                case 3:
+                    storyDiv.innerHTML = "You wake up again in your bed. Was it all a dream?";
+                    choicesDiv.innerHTML = "<button onclick='nextScene(6)'>Pinch yourself to check</button>" +
+                                            "<button onclick='nextScene(7)'>Go back to sleep for real</button>";
+                    break;
+                case 4:
+                    storyDiv.innerHTML = "You discover a magical world! What do you want to do?";
+                    choicesDiv.innerHTML = "<button onclick='nextScene(8)'>Explore the magical world</button>" +
+                                            "<button onclick='nextScene(9)'>Return to the room</button>";
+                    break;
+                case 5:
+                    storyDiv.innerHTML = "You encounter a friendly creature. It offers to guide you. What's your choice?";
+                    choicesDiv.innerHTML = "<button onclick='nextScene(10)'>Follow the creature</button>" +
+                                            "<button onclick='nextScene(9)'>Decline and keep exploring</button>";
+                    break;
+                case 6:
+                    storyDiv.innerHTML = "You realize it was all a dream. What do you want to do now?";
+                    choicesDiv.innerHTML = "<button onclick='nextScene(10)'>Get up and start your day</button>" +
+                                            "<button onclick='nextScene(11)'>Try to go back to sleep</button>";
+                    break;
+                case 7:
+                    storyDiv.innerHTML = "You fall into a deeper sleep. The dream continues. What's your next move?";
+                    choicesDiv.innerHTML = "<button onclick='nextScene(8)'>Embrace the dream</button>" +
+                                            "<button onclick='nextScene(9)'>Try to wake up again</button>";
+                    break;
+                case 8:
+                    storyDiv.innerHTML = "Congratulations! You've discovered a magical world and made new friends!";
+                    imageDiv.innerHTML = "<img src='https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSgetI-2HpuZnUKqz__E15Q6-vvjEZE9hXWew&usqp=CAU' alt='Magical World'>";
+                    break;
+                case 9:
+                    storyDiv.innerHTML = "You decide to go back. The adventure ends for now.";
+                    imageDiv.innerHTML = "<img src='https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcShBAZ-VzwZPNhr7ciVrPlafuK1OYTQBcJOYA&usqp=CAU' alt='End'>";
+                    break;
+                case 10:
+                    storyDiv.innerHTML = "You follow the friendly creature and have more magical adventures!";
+                    choicesDiv.innerHTML = "<button onclick='nextScene(12)'>Continue exploring</button>" +
+                                            "<button onclick='nextScene(9)'>Return to the room</button>";
+                    break;
+                case 11:
+                    storyDiv.innerHTML = "You can't fall asleep again. The day awaits. What will you do?";
+                    choicesDiv.innerHTML = "<button onclick='nextScene(8)'>Embrace the day with a positive attitude</button>" +
+                                            "<button onclick='nextScene(9)'>Sulk about the strange dream</button>";
+                    break;
+                case 12:
+                    storyDiv.innerHTML = "You discover more wonders in the magical world. The adventure continues!";
+                    imageDiv.innerHTML = "<img src='https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQhRzyGoDvTC2bju1HBy7OJqdsnr8yaVoqD5Q&usqp=CAU' alt='More Wonders'>";
+                    break;
+                default:
+                    break;
+            }
+        }
+
+        function nextScene(scene) {
+            currentScene = scene;
+            displayScene(currentScene);
+        }
+
+        // Initial display
+        displayScene(currentScene);
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+<div>
+    <addendum> ADDENDUM: For this project I wanted to do a wonderland fairytail that prompts you to choose your own story. 
+    I Found it a bit difficult to make sure that every path had a specific outcome and that it allows the user to 
+    choose their own story. I enjoyed making this mini game because I really enjoy playing games that allow you to 
+    choose  your own pathway. I wanted to make it enjoyable for the person playing it. Overall, I had a lot of fun 
+    doing this project. 
+</addendum>
+</div>
